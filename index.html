@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatime Indonesia - Teh Premium dengan Rasa Autentik</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+    }
+
+    body {
+      background-color: #fef9f5;
+      color: #905eeb;
+      line-height: 1.6;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 15px 20px;
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #6f42c1;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo i {
+      margin-right: 8px;
+      font-size: 1.8rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #4a0072;
+      font-weight: 500;
+      padding: 8px 15px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      background: linear-gradient(to right, #ffb84d, #ff9f1a);
+      color: #ce87f4;
+      transform: translateY(-2px);
+    }
+
+    header {
+      background: linear-gradient(135deg, #8a2be2 0%, #6f42c1 50%, #ac89ef 100%);
+      color: white;
+      text-align: center;
+      padding: 140px 20px 80px;
+      position: relative;
+      overflow: hidden;
+      margin-top: 60px;
+    }
+
+    header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('https://chatime.co.id/files/footer-mobile.jpg');
+      opacity: 0.3;
+      pointer-events: none;
+    }
+
+    .header-content {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 1.3rem;
+      opacity: 0.95;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      margin-bottom: 10px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      margin-top: 25px;
+      background: linear-gradient(to right, #ffb84d, #ff9f1a);
+      color: #4a0072;
+      padding: 14px 35px;
+      font-weight: bold;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      font-size: 1.1rem;
+      text-decoration: none;
+    }
+
+    .cta-btn:hover {
+      background: linear-gradient(to right, #ff9f1a, #ff8c00);
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    section {
+      padding: 80px 20px;
+      background: url('http://chatime.co.id/assets/img/background.png');
+    }
+
+    .section-title {
+      text-align: center;
+      color: #ca67ff;
+      font-size: 2.5rem;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, #ffb84d, #ff9f1a);
+      margin: 15px auto;
+      border-radius: 2px;
+    }
+
+    .value {
+      background-color: #fff;
+      text-align: center;
+    }
+
+    .value-content {
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 1.2rem;
+      line-height: 1.8;
+    }
+
+    .menu {
+      background-color: #f8f4ff;
+      text-align: center;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .menu-item {
+      background-color: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: 0.4s;
+      position: relative;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .menu-img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+
+    .menu-item:hover .menu-img {
+      transform: scale(1.05);
+    }
+
+    .menu-item h3 {
+      color: #6f42c1;
+      padding: 15px 12px 8px;
+      font-size: 1.2rem;
+    }
+
+    .menu-item p {
+      padding: 0 12px 15px;
+      color: #666;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .price-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: linear-gradient(to right, #ffb84d, #ff9f1a);
+      color: #4a0072;
+      padding: 4px 10px;
+      border-radius: 15px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .benefits {
+      background-color: #fff;
+    }
+
+    .benefit-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .benefit {
+      background-color: white;
+      padding: 25px 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+      text-align: center;
+      border-top: 4px solid #6f42c1;
+    }
+
+    .benefit:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .benefit h3 {
+      color: #6f42c1;
+      margin-bottom: 12px;
+      font-size: 1.2rem;
+    }
+
+    .benefit-icon {
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .social-proof {
+      background-color: #f8f4ff;
+      text-align: center;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .testimonial {
+      background-color: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    .testimonial:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    .testimonial-img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 15px;
+      border: 3px solid #dacaf7;
+    }
+
+    .testimonial p {
+      font-style: italic;
+      margin-bottom: 15px;
+      text-align: center;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .testimonial span {
+      font-weight: bold;
+      color: #8553e1;
+      margin-top: auto;
+      font-size: 0.9rem;
+    }
+
+    .rating {
+      color: #ffb84d;
+      margin: 8px 0;
+      font-size: 1.1rem;
+    }
+
+    .form-section {
+      background: linear-gradient(135deg, rgb(254, 246, 234) 0%, rgb(246, 243, 244) 100%);
+      text-align: center;
+    }
+
+    .form-container {
+      max-width: 450px;
+      margin: 0 auto;
+      text-align: left;
+      background-color: white;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-section p {
+      text-align: center;
+      margin-bottom: 25px;
+      font-size: 1.05rem;
+      max-width: 550px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #905eeb;
+      font-weight: 600;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #6f42c1;
+      box-shadow: 0 0 0 2px rgba(111, 66, 193, 0.2);
+      outline: none;
+    }
+
+    footer {
+      background: linear-gradient(135deg, #6f42c1 0%, #4a0072 100%);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 1rem;
+      font-family: 'Times New Roman', Times, serif;
+    }
+
+    .footer-content {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      text-align: left;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 18px;
+      font-size: 1.2rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-section h3::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 35px;
+      height: 2px;
+      background: #ffb84d;
+    }
+
+    .footer-section p, .footer-section a {
+      color: #c6bcd7;
+      margin-bottom: 8px;
+      display: block;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 0.9rem;
+    }
+
+    .footer-section a:hover {
+      color: #ffb84d;
+      padding-left: 5px;
+    }
+
+    .copyright {
+      margin-top: 35px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      font-size: 0.85rem;
+      color: #fcfbfd;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.8s ease-out forwards;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 12px 15px;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      .nav-links {
+        gap: 15px;
+      }
+      
+      .nav-links a {
+        font-size: 0.9rem;
+        padding: 6px 12px;
+      }
+      
+      header {
+        padding: 120px 20px 60px;
+        margin-top: 100px;
+      }
+      
+      header h1 {
+        font-size: 2.2rem;
+      }
+      
+      header p {
+        font-size: 1.1rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .form-container {
+        padding: 25px;
+      }
+      
+      .menu-grid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">
+      <h2>Chatime</h2> 
+    </div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#keunggulan">Keunggulan</a>
+      <a href="#menu">Menu</a>
+      <a href="#rating">Rating</a>
+      <a href="#contact">Contact Us</a>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div class="header-content fade-in">
+      <h1>Nikmati Momen Spesial dengan Chatime!</h1>
+      <p>Segarkan harimu dengan berbagai pilihan minuman teh premium berkualitas</p>
+      <p>Dibuat dengan bahan pilihan dan racikan autentik</p>
+      <button class="cta-btn" id="cta">Dapatkan Penawaran Spesial</button>
+    </div>
+  </header>
+
+  <section class="value" id="keunggulan">
+    <h2 class="section-title">Kenapa Pilih Chatime?</h2>
+    <div class="value-content fade-in">
+      <p>
+        Chatime menghadirkan pengalaman minum teh modern dengan cita rasa autentik. 
+        Setiap minuman kami dibuat dengan teh pilihan berkualitas tinggi, dipadukan dengan 
+        bahan-bahan premium dan racikan khusus yang menjadikan setiap tegukan begitu berkesan.
+      </p>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <h2 class="section-title">Menu Andalan Kami</h2>
+    <div class="menu-grid">
+      <div class="menu-item fade-in">
+        <div class="price-tag">Rp 25.000</div>
+        <img src="https://menus.ph/wp-content/uploads/2022/03/chatime-pearl-milk-tea.jpg" alt="Pearl Milk Tea" class="menu-img">
+        <h3>Pearl Milk Tea</h3>
+        <p>Teh susu klasik dengan bubble kenyal yang selalu jadi favorit</p>
+      </div>
+      <div class="menu-item fade-in">
+        <div class="price-tag">Rp 28.000</div>
+        <img src="https://menus.ph/wp-content/uploads/2022/03/chatime-taro-milk-tea-768x768.jpg" alt="Taro Milk Tea" class="menu-img">
+        <h3>Taro Milk Tea</h3>
+        <p>Perpaduan unik rasa taro alami dengan teh susu premium</p>
+      </div>
+      <div class="menu-item fade-in">
+        <div class="price-tag">Rp 27.000</div>
+        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhPtBT7xPMqNBzyG8PS8Dwq8PYqkisXWLnwKoisQ5LcpSmx96ocKIN4jbWEe25PpqKXZ4YvNzi_btcOw625J8hVmds3atBADNocBNrS1VhCaDPAtLrVy3H0zkuDJlNdrQklv2zevQlfO95RP5HXkGPziuXgPPEPBTke-yEiwWUw8SB03bknTgdEsCl8Hg/s16000/Promo%20CHATIME%20Spesial%20Gajian%20%E2%80%93%20Hazelnut%20Chocolate%20Milk%20Tea%20CUMA%20Rp%2017.000.jpg" alt="Hazelnut Chocolate" class="menu-img">
+        <h3>Hazelnut Chocolate</h3>
+        <p>Cokelat premium Belgia dengan aroma hazelnut yang menggoda</p>
+      </div>
+      <div class="menu-item fade-in">
+        <div class="price-tag">Rp 23.000</div>
+        <img src="https://tse1.mm.bing.net/th/id/OIP.vLRTnB2ZDuJGI9CzSV7ZlAHaHa?pid=Api&P=0&h=220" alt="Lychee Oolong Tea" class="menu-img">
+        <h3>Lychee Oolong Tea</h3>
+        <p>Teh oolong segar dengan sari leci asli yang menyegarkan</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="benefits">
+    <h2 class="section-title">Keunggulan Chatime</h2>
+    <div class="benefit-list">
+      <div class="benefit fade-in">
+        <span class="benefit-icon"></span>
+        <h3>Varian Rasa Eksklusif</h3>
+        <p>Lebih dari 50 varian rasa unik dengan kombinasi topping yang selalu diperbarui</p>
+      </div>
+      <div class="benefit fade-in">
+        <span class="benefit-icon"></span>
+        <h3>Kualitas Terjamin</h3>
+        <p>Hanya menggunakan bahan premium dan teh pilihan dari perkebunan terbaik</p>
+      </div>
+      <div class="benefit fade-in">
+        <span class="benefit-icon"></span>
+        <h3>Kemudahan Pemesanan</h3>
+        <p>Pesan melalui aplikasi, website, atau mitra delivery dengan proses cepat</p>
+      </div>
+      <div class="benefit fade-in">
+        <span class="benefit-icon"></span>
+        <h3>Jaringan Luas</h3>
+        <p>Lebih dari 200 outlet di seluruh Indonesia siap melayani Anda</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="social-proof" id="rating">
+    <h2 class="section-title">Testimoni Pelanggan</h2>
+    <div class="testimonials">
+      <div class="testimonial fade-in">
+        <img src="https://i.pinimg.com/736x/a0/d3/f5/a0d3f5479c6b5a589aeca0d76b631c85.jpg" alt="Selfina" class="testimonial-img">
+        <div class="rating">★★★★★</div>
+        <p>"Rasa minumannya selalu konsisten dan segar. Pearl Milk Tea-nya memang juara! Chatime selalu jadi pilihan pertama saya dan teman-teman."</p>
+        <span>- Selfina, Jakarta</span>
+      </div>
+      <div class="testimonial fade-in">
+        <img src="https://i.pinimg.com/736x/d8/fa/e6/d8fae6b66c05f4e64bcd910a2252afec.jpg" alt="Andien" class="testimonial-img">
+        <div class="rating">★★★★★</div>
+        <p>"Pelayanan cepat dan banyak promo menarik. Saya suka varian terbarunya yang selalu inovatif. Highly recommended buat pecinta boba!"</p>
+        <span>- Andien, Bandung</span>
+      </div>
+      <div class="testimonial fade-in">
+        <img src="https://i.pinimg.com/1200x/b3/cd/8f/b3cd8f6ddabab4c0ef784ddbb40229fe.jpg" alt="Gwenyver" class="testimonial-img">
+        <div class="rating">★★★★☆</div>
+        <p>"Setiap varian punya rasa khas yang unik. Favorit saya Pearl Milk Tea dan Taro! Tempatnya nyaman buat nongkrong juga."</p>
+        <span>- Gwenyver, Depok</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section">
+    <h2 class="section-title">Dapatkan Promo Menarik!</h2>
+    <p>Bergabunglah dengan komunitas Chatime dan dapatkan info promo, voucher diskon, serta penawaran spesial langsung ke email Anda.</p>
+    <div class="form-container fade-in">
+      <form id="promoForm">
+        <label for="name">Nama Lengkap:</label>
+        <input type="text" id="name" required />
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" required />
+
+        <label for="phone">Nomor HP (Opsional):</label>
+        <input type="tel" id="phone" />
+
+        <button type="submit" class="cta-btn" style="width: 100%; margin-top: 10px;">Daftar Sekarang</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content"id="contact">
+      <div class="footer-section">
+        <h3>Tentang Chatime</h3>
+        <p>Chatime adalah brand minuman teh internasional yang telah hadir di Indonesia dengan ratusan outlet di berbagai kota.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>Email: info@chatime.co.id</p>
+        <p>Telepon: (021) 1234-5678</p>
+        <p>WhatsApp: 0812-3456-7890</p>
+      </div>
+      <div class="footer-section">
+        <h3>Link Cepat</h3>
+        <a href="#">Cari Outlet Terdekat</a>
+        <a href="#">Karir</a>
+        <a href="#">Franchise</a>
+        <a href="#">Syarat & Ketentuan</a>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2025 Chatime Indonesia. Replika .
+    </div>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+
+    document.getElementById("cta").addEventListener("click", function() {
+      alert("Yuk, isi formulir di bawah untuk dapatkan promo spesial dari Chatime!");
+      window.scrollTo({ top: document.querySelector(".form-section").offsetTop, behavior: "smooth" });
+    });
+
+    document.getElementById("promoForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      alert(`Terima kasih, ${name}! Kamu telah terdaftar untuk menerima promo dan penawaran spesial dari Chatime... :D`);
+      this.reset();
+    });
+
+    const fadeElements = document.querySelectorAll('.fade-in');
+    
+    const fadeInOnScroll = () => {
+      fadeElements.forEach(element => {
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < window.innerHeight - elementVisible) {
+          element.style.opacity = "1";
+          element.style.transform = "translateY(0)";
+        }
+      });
+    };
+    
+    fadeElements.forEach(element => {
+      element.style.opacity = "0";
+      element.style.transform = "translateY(20px)";
+      element.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+    });
+    
+    window.addEventListener('scroll', fadeInOnScroll);
+    fadeInOnScroll();
+  </script>
+</body>
+</html>
